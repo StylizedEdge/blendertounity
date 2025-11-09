@@ -6,7 +6,7 @@ from mathutils import Matrix
 bl_info = {
     "name": "Blender to Unity",
     "author": "Kims",
-    "version": (1, 7),
+    "version": (1, 8),
     "blender": (4, 0, 0),
     "location": "View3D > UI > Unity Export",
     "description": "Export selected objects to Unity FBX with options",
@@ -120,6 +120,9 @@ class EXPORT_OT_blender_to_unity(bpy.types.Operator):
         for ob in obs:
             ob.select_set(True)
 
+        bpy.ops.ed.undo()
+        bpy.ops.ed.undo()  # Undo the export operation to restore original transforms
+
         self.report({'INFO'}, "Export to Unity FBX completed")
         return {'FINISHED'}
 
@@ -169,5 +172,3 @@ def unregister():
 
 if __name__ == "__main__":
     register()
-
-    #sdsd
